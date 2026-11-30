@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cotações de dólar, euro e yuan, histórico do dólar e conversão de receitas de exportação para reais.">
+    <meta name="theme-color" content="#586c94">
+    <title>Cotações · AgroCâmbio Web</title>
+    <link rel="icon" href="assets/marca.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="regras.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="cabecalho">
+        <div class="barra container">
+            <a class="marca" href="#cotacoes"><span class="marca-icone" aria-hidden="true">A</span><span>AgroCâmbio <strong>Web</strong></span></a>
+            <nav aria-label="Navegação principal">
+                <a href="#cotacoes" data-rota="cotacoes" aria-current="page">Cotações</a>
+                <a href="#conversor" data-rota="conversor">Conversor</a>
+                <a href="#historico" data-rota="historico">Histórico do dólar</a>
+                <a href="#como-funciona" data-rota="como-funciona">Como funciona</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo" class="container" tabindex="-1">
+        <section id="cotacoes" data-pagina aria-labelledby="titulo-cotacoes">
+            <div class="faixa-titulo">
+                <div><p class="sobretitulo">Moedas da exportação</p><h1 id="titulo-cotacoes" tabindex="-1">Cotações para o agronegócio</h1><p class="subtitulo">Acompanhe o câmbio e estime sua receita em reais.</p></div>
+                <button id="atualizar" class="botao botao-atualizar" type="button"><span class="icone-atualizar" aria-hidden="true">↻</span><span id="texto-atualizar">Atualizar cotações</span></button>
+            </div>
+            <div class="linha-consulta"><span class="etiqueta-fonte" id="origem-dados">Sem cotação</span><p id="consulta-em">Aguardando a primeira consulta</p><span class="intervalo">Atualização automática a cada 60 s</span></div>
+            <p id="aviso-cotacoes" class="aviso" data-tipo="normal" role="status" aria-live="polite">Consultando dólar, euro e yuan…</p>
+            <div class="layout-painel">
+                <div class="coluna-mercado">
+                    <div id="lista-cotacoes" class="lista-cotacoes" aria-busy="true">
+                        <article class="cartao-moeda" data-codigo="USD">
+                            <div class="cabecalho-moeda"><span class="simbolo-moeda" aria-hidden="true">US$</span><div><h2>Dólar americano</h2><p>USD/BRL</p></div></div>
+                            <dl>
+                                <div class="compra"><dt>Compra</dt><dd data-campo="compra">—</dd></div>
+                                <div><dt>Variação</dt><dd data-campo="variacao">—</dd></div>
+                                <div><dt>Mínima</dt><dd data-campo="minima">—</dd></div>
+                                <div><dt>Máxima</dt><dd data-campo="maxima">—</dd></div>
+                            </dl>
+                            <p class="horario-moeda">Negociação<br><time>Aguardando consulta</time></p>
+                        </article>
+                        <article class="cartao-moeda" data-codigo="EUR">
+                            <div class="cabecalho-moeda"><span class="simbolo-moeda" aria-hidden="true">€</span><div><h2>Euro</h2><p>EUR/BRL</p></div></div>
+                            <dl>
+                                <div class="compra"><dt>Compra</dt><dd data-campo="compra">—</dd></div>
+                                <div><dt>Variação</dt><dd data-campo="variacao">—</dd></div>
+                                <div><dt>Mínima</dt><dd data-campo="minima">—</dd></div>
+                                <div><dt>Máxima</dt><dd data-campo="maxima">—</dd></div>
+                            </dl>
+                            <p class="horario-moeda">Negociação<br><time>Aguardando consulta</time></p>
+                        </article>
+                        <article class="cartao-moeda" data-codigo="CNY">
+                            <div class="cabecalho-moeda"><span class="simbolo-moeda" aria-hidden="true">CN¥</span><div><h2>Yuan chinês</h2><p>CNY/BRL</p></div></div>
+                            <dl>
+                                <div class="compra"><dt>Compra</dt><dd data-campo="compra">—</dd></div>
+                                <div><dt>Variação</dt><dd data-campo="variacao">—</dd></div>
+                                <div><dt>Mínima</dt><dd data-campo="minima">—</dd></div>
+                                <div><dt>Máxima</dt><dd data-campo="maxima">—</dd></div>
+                            </dl>
+                            <p class="horario-moeda">Negociação<br><time>Aguardando consulta</time></p>
+                        </article>
+                    </div>
+                    <section class="painel painel-historico" aria-labelledby="titulo-historico-home">
+                        <div class="titulo-painel"><div><h2 id="titulo-historico-home">Histórico do dólar</h2><p data-periodo>Últimos registros disponíveis</p></div><span class="sigla-moeda">USD/BRL</span></div>
+                        <div class="corpo-grafico"><div id="grafico-home" class="grafico" data-grafico aria-busy="true"><p class="grafico-vazio">Carregando o histórico…</p></div><p class="legenda-grafico">Cotação de compra em reais. Passe sobre um ponto para ver seu valor.</p></div>
+                        <a class="botao botao-contorno botao-tabela" href="#historico">Ver tabela das cotações</a>
+                    </section>
+                </div>
+                <aside class="coluna-conversor" aria-labelledby="titulo-conversor-home">
+                    <section class="painel painel-conversor">
+                        <div class="titulo-painel"><h2 id="titulo-conversor-home">Conversor de receita</h2></div>
+                        <div class="corpo-conversor">
+                            <form id="form-home" data-formulario-conversao data-nome="home" data-resultado="resultado-home" novalidate>
+                            <div class="campos-conversao">
+                                <div class="campo">
+                                    <label for="moeda-home">Moeda da venda</label>
+                                    <select id="moeda-home" name="moeda" aria-describedby="aviso-home">
+                                        <option value="USD">USD · Dólar americano</option>
+                                        <option value="EUR">EUR · Euro</option>
+                                        <option value="CNY">CNY · Yuan chinês</option>
+                                    </select>
+                                </div>
+                                <div class="campo">
+                                    <label for="valor-home">Valor da venda</label>
+                                    <div class="entrada-moeda">
+                                        <span id="prefixo-home" aria-hidden="true">US$</span>
+                                        <input id="valor-home" name="valor" type="text" inputmode="decimal" maxlength="22" placeholder="1.000,00" autocomplete="off" aria-describedby="ajuda-home erro-home" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="ajuda-campo" id="ajuda-home">Informe o valor na moeda selecionada. Exemplo: 1.000,00.</p>
+                            <p class="erro-campo" id="erro-home" data-erro aria-live="polite"></p>
+                            <div class="acoes-formulario">
+                                <button class="botao botao-principal" type="submit" data-converter disabled>Converter para reais</button>
+                                
+                            </div>
+                            <p class="ajuda-campo" id="aviso-home" data-aviso-conversor>Aguarde uma cotação válida para converter.</p>
+                        </form>
+                            <div id="resultado-home" class="resultado" aria-live="polite" aria-atomic="true">
+                            <p class="resultado-legenda">Receita estimada</p>
+                            <p data-resultado-vazio class="resultado-vazio">Selecione a moeda e informe o valor da venda para calcular.</p>
+                            <div data-resultado-conteudo hidden>
+                                <p class="valor-final" data-valor-final>—</p>
+                                <p class="formula" data-formula></p>
+                                <p class="fonte-resultado" data-fonte-resultado></p>
+                                
+                            </div>
+                        </div>
+                        </div>
+                    </section>
+                    <div class="nota-estimativa"><span class="selo-estimativa" aria-hidden="true">≈</span><p><strong>Estimativa bruta</strong><br>Sem impostos, tarifas ou spread.</p></div>
+                    <p class="nota-painel">As cotações são referências. Confira o horário informado pela fonte em cada moeda.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="conversor" data-pagina aria-labelledby="titulo-conversor" hidden>
+            <div class="titulo-pagina"><p class="sobretitulo">Planeje sua receita</p><h1 id="titulo-conversor" tabindex="-1">Conversor de receita</h1><p>Informe o valor da venda em dólar, euro ou yuan para estimar o equivalente em reais.</p></div>
+            <div class="painel conversor-completo">
+                <div class="titulo-painel"><h2>Da moeda da venda para reais</h2><span class="etiqueta">USD · EUR · CNY</span></div>
+                <div class="corpo-conversor">
+                    <form id="form-principal" data-formulario-conversao data-nome="principal" data-resultado="resultado-principal" novalidate>
+                            <div class="campos-conversao">
+                                <div class="campo">
+                                    <label for="moeda-principal">Moeda da venda</label>
+                                    <select id="moeda-principal" name="moeda" aria-describedby="aviso-principal">
+                                        <option value="USD">USD · Dólar americano</option>
+                                        <option value="EUR">EUR · Euro</option>
+                                        <option value="CNY">CNY · Yuan chinês</option>
+                                    </select>
+                                </div>
+                                <div class="campo">
+                                    <label for="valor-principal">Valor da venda</label>
+                                    <div class="entrada-moeda">
+                                        <span id="prefixo-principal" aria-hidden="true">US$</span>
+                                        <input id="valor-principal" name="valor" type="text" inputmode="decimal" maxlength="22" placeholder="1.000,00" autocomplete="off" aria-describedby="ajuda-principal erro-principal" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="ajuda-campo" id="ajuda-principal">Informe o valor na moeda selecionada. Exemplo: 1.000,00.</p>
+                            <p class="erro-campo" id="erro-principal" data-erro aria-live="polite"></p>
+                            <div class="acoes-formulario">
+                                <button class="botao botao-principal" type="submit" data-converter disabled>Converter para reais</button>
+                                <button class="botao botao-discreto" type="reset">Limpar</button>
+                            </div>
+                            <p class="ajuda-campo" id="aviso-principal" data-aviso-conversor>Aguarde uma cotação válida para converter.</p>
+                        </form>
+                    <div id="resultado-principal" class="resultado" aria-live="polite" aria-atomic="true">
+                            <p class="resultado-legenda">Receita estimada</p>
+                            <p data-resultado-vazio class="resultado-vazio">Selecione a moeda e informe o valor da venda para calcular.</p>
+                            <div data-resultado-conteudo hidden>
+                                <p class="valor-final" data-valor-final>—</p>
+                                <p class="formula" data-formula></p>
+                                <p class="fonte-resultado" data-fonte-resultado></p>
+                                <div class="tabela-rolagem"><table class="tabela tabela-resultado">
+                                    <caption>Detalhes da última conversão realizada</caption>
+                                    <thead><tr><th scope="col">Valor da venda</th><th scope="col">Moeda</th><th scope="col">Compra</th><th scope="col">Receita em reais</th><th scope="col">Cálculo em</th></tr></thead>
+                                    <tbody><tr data-linha-resultado></tr></tbody>
+                                </table></div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+            <p class="nota-rodape">Receita estimada = valor da venda × cotação de compra. O resultado é bruto e não inclui impostos, tarifas ou spread.</p>
+        </section>
+
+        <section id="historico" data-pagina aria-labelledby="titulo-historico" hidden>
+            <div class="titulo-pagina titulo-com-acao"><div><p class="sobretitulo">Acompanhe as variações</p><h1 id="titulo-historico" tabindex="-1">Histórico do dólar</h1><p>Cotações de compra do dólar americano em relação ao real.</p></div><button id="atualizar-historico" class="botao botao-azul" type="button">Atualizar histórico</button></div>
+            <p id="historico-mensagem" class="aviso" role="status" aria-live="polite">Consultando o histórico do dólar…</p>
+            <div class="layout-historico">
+                <section class="painel" aria-labelledby="titulo-grafico"><div class="titulo-painel"><h2 id="titulo-grafico">Dólar para real</h2><span class="sigla-moeda">USD/BRL</span></div><div class="corpo-grafico"><div id="grafico-completo" class="grafico grafico-completo" data-grafico aria-busy="true"><p class="grafico-vazio">Carregando o histórico…</p></div><p class="legenda-grafico" data-periodo>Últimos registros disponíveis</p></div></section>
+                <section class="painel painel-tabela" aria-labelledby="titulo-tabela-historico"><div class="titulo-painel"><h2 id="titulo-tabela-historico">Tabela de cotações</h2></div><div class="moeda-referencia"><span>Moeda</span><strong>USD · Dólar americano</strong></div><div class="tabela-rolagem"><table class="tabela"><caption>Últimos registros de compra do dólar</caption><thead><tr><th scope="col">Data e hora</th><th scope="col">Compra em reais</th></tr></thead><tbody id="corpo-historico"><tr><td colspan="2">Carregando registros…</td></tr></tbody></table></div></section>
+            </div>
+            <p class="nota-rodape">O histórico mostra até sete registros da fonte; pode haver intervalos entre as datas.</p>
+        </section>
+
+        <section id="como-funciona" data-pagina aria-labelledby="titulo-funcionamento" hidden>
+            <div class="titulo-pagina"><p class="sobretitulo">Um passo de cada vez</p><h1 id="titulo-funcionamento" tabindex="-1">Como funciona</h1><p>Acompanhe as cotações e estime sua receita em reais.</p></div>
+            <div class="grade-ajuda">
+                <article class="painel"><div class="titulo-painel"><h2>Consultar cotações</h2></div><div class="texto-ajuda"><p>Veja dólar, euro e yuan em relação ao real. Cada cartão apresenta a cotação de compra, a variação, a mínima, a máxima e o horário da negociação.</p><a href="#cotacoes">Abrir cotações</a></div></article>
+                <article class="painel"><div class="titulo-painel"><h2>Atualizar cotações</h2></div><div class="texto-ajuda"><p>Use <strong>Atualizar cotações</strong> para buscar novos valores. A consulta também ocorre a cada 60 segundos enquanto a página está visível. A fonte pode devolver dados em cache.</p><p>Se a consulta falhar, uma cotação salva há até sete dias pode ser utilizada, sempre identificada no painel.</p></div></article>
+                <article class="painel"><div class="titulo-painel"><h2>Converter receita</h2></div><div class="texto-ajuda"><p>Selecione a moeda da venda, informe um valor positivo com até duas casas decimais e use <strong>Converter para reais</strong>. A receita é calculada pela cotação de compra, preservando sua precisão.</p><a href="#conversor">Abrir conversor</a></div></article>
+                <article class="painel"><div class="titulo-painel"><h2>Consultar histórico</h2></div><div class="texto-ajuda"><p>Consulte o gráfico e a tabela com até sete registros de compra do dólar. Se o histórico falhar, tente atualizar novamente; isso não impede o funcionamento das cotações e do conversor.</p><a href="#historico">Abrir histórico</a></div></article>
+            </div>
+            <section class="painel funcionamento-tecnico" aria-labelledby="titulo-cliente-servidor"><div class="titulo-painel"><h2 id="titulo-cliente-servidor">O navegador, o servidor e a fonte de dados</h2></div><div class="texto-ajuda"><p>Neste projeto, o <strong>client side</strong> é o HTML, o CSS e o JavaScript executados no seu navegador: eles apresentam as telas, consultam as cotações e calculam a receita. O <strong>server side</strong> é o servidor web da VM Linux, que entrega esses arquivos ao navegador; a AwesomeAPI é um servidor externo que fornece os dados de câmbio em JSON. O valor da venda é calculado no navegador e não é enviado para a API.</p></div></section>
+            <p class="nota-rodape">Todas as conversões são estimativas brutas, sem impostos, tarifas ou spread.</p>
+        </section>
+        <noscript><p class="aviso" data-tipo="erro">Ative o JavaScript do navegador para consultar as cotações e usar o conversor.</p></noscript>
+    </main>
+
+    <footer class="rodape"><div class="container rodape-conteudo"><p><strong>AgroCâmbio Web</strong> · Projeto acadêmico · <span id="ano">2026</span></p><p>Fonte: <a href="https://docs.awesomeapi.com.br/api-de-moedas" target="_blank" rel="noopener noreferrer">AwesomeAPI</a> · Estimativas brutas em reais</p></div></footer>
+</body>
+</html>

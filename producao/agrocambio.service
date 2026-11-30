@@ -1,0 +1,21 @@
+[Unit]
+Description=AgroCambio Web - servidor da demonstracao academica
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/agrocambio
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 0.0.0.0 --directory /var/www/agrocambio
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadOnlyPaths=/var/www/agrocambio
+UMask=0022
+
+[Install]
+WantedBy=multi-user.target

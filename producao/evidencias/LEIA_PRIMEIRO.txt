@@ -1,0 +1,7 @@
+Esta pasta recebera as evidencias reais da sua VM.
+
+Depois de instalar o site, execute:
+sudo bash producao/coletar_evidencias.sh
+
+Acrescente capturas do terminal e do navegador com o IP real da VM visivel.
+Nenhuma captura preparada no ambiente de desenvolvimento comprova sua VM.
